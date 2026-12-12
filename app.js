@@ -1294,6 +1294,7 @@ $('#btnRandom').onclick = () => {
     openModal(list[Math.floor(Math.random() * list.length)].t ? list[Math.floor(Math.random() * list.length)].id : list[0].id);
 };
 $('#modalX').onclick = closeModal;
+$('#goFilters').onclick = () => $('#toolbar').scrollIntoView({behavior:'smooth', block:'start'});
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeModal() });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal() });
 $('#mSeen').onclick = () => toggleSeen(currentId);
