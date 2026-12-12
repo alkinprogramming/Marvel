@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>MARVEL · Cronología Multiversal &amp; S.H.I.E.L.D. — Explorador Integral</title>
+        <meta name="description"
+            content="Base de datos cronológica del UCM, Agents of S.H.I.E.L.D., Defenders, X-Men, 4 Fantásticos, Spider-Verse y Legacy Classics.">
+        <link rel="icon"
+            href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%23e62429'/><text x='32' y='48' font-size='44' font-family='Arial Black' font-weight='900' fill='white' text-anchor='middle'>M</text></svg>">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+            rel="stylesheet">
+        <link rel="stylesheet" href="styles.css">
+    </head>
+
+    <body>
+
+        <div class="bg" aria-hidden="true">
+            <div class="shard s1"></div>
+            <div class="shard s2"></div>
+            <div class="shard s3"></div>
+        </div>
+
+        <!-- ══════════ CABECERA ══════════ -->
+        <header class="mast">
+            <div class="mast-in">
+                <div class="brand" aria-label="Marvel">MARVEL</div>
+                <div class="mast-txt">
+                    <h1>Cronología <span class="acc">Multiversal</span> &amp; S.H.I.E.L.D.</h1>
+                    <p class="sub">Explorador integral de películas y series · UCM · Agents of S.H.I.E.L.D. · Defenders ·
+                        X-Men · 4 Fantásticos · Spider-Verse · Legacy Classics</p>
+                    <p class="meta"><span class="dot"></span> Base de datos local · <b id="metaTotal">0</b> títulos ·
+                        Actualizada: diciembre 2026</p>
+                </div>
+            </div>
+            <div class="ticker" aria-hidden="true">
+                <div class="ticker-track" id="ticker"></div>
+            </div>
+        </header>
+
+        <!-- ══════════ PRÓXIMO ESTRENO ══════════ -->
+        <section class="prox hidden" id="proxWrap" aria-live="polite">
+            <div class="prox-tag">⚡ Próximo estreno del Multiverso</div>
+            <div class="prox-main">
+                <div class="prox-info">
+                    <h3 id="proxTitle"></h3>
+                    <p id="proxDate"></p>
+                </div>
+                <div class="prox-count" id="proxCount"></div>
+            </div>
+            <div class="prox-list" id="proxList"></div>
+        </section>
+
+        <!-- ══════════ PROGRESO ══════════ -->
+        <section class="panel stats" id="stats">
+            <div class="ring-wrap">
+                <svg viewBox="0 0 140 140" class="ring">
+                    <circle class="ring-bg" cx="70" cy="70" r="58"></circle>
+                    <circle class="ring-fg" id="ringFg" cx="70" cy="70" r="58"></circle>
+                </svg>
+                <div class="ring-txt"><b id="ringPct">0%</b><span>completado</span></div>
+            </div>
+            <div class="stats-nums">
+                <div class="sn"><b id="nSeen">0</b><span>vistos</span></div>
+                <div class="sn"><b id="nPend">0</b><span>pendientes</span></div>
+                <div class="sn"><b id="nTotal">0</b><span>títulos estrenados</span></div>
+                <div class="sn"><b id="nProx">0</b><span>próximos estrenos</span></div>
+            </div>
+            <div class="stats-actions">
+                <button class="btn ghost" id="btnExport" title="Descargar tu progreso">⬇ Exportar progreso</button>
+                <button class="btn ghost" id="btnImport" title="Cargar progreso guardado">⬆ Importar</button>
+                <button class="btn danger" id="btnReset">↺ Reiniciar</button>
+                <input type="file" id="fileImport" accept="application/json" hidden>
+            </div>
+        </section>
+
+        <!-- ══════════ FILTROS ══════════ -->
+        <nav class="toolbar" id="toolbar">
+            <div class="tb-row">
+                <div class="search">
+                    <span class="search-ico">🔍</span>
+                    <input id="q" type="search" placeholder="Buscar título, personaje o conexión…" autocomplete="off">
+                </div>
+                <button class="btn dice" id="btnRandom" title="Título aleatorio pendiente">🎲 Sorpréndeme</button>
+            </div>
+            <div class="tb-row chips" id="uniChips"></div>
+            <div class="tb-row tb-bottom">
+                <div class="chips" id="tipoChips"></div>
+                <div class="tb-sel">
+                    <label for="orden">Ordenar por</label>
+                    <select id="orden">
+                        <option value="cron">Orden cronológico</option>
+                        <option value="estreno">Fecha de estreno</option>
+                    </select>
+                    <label for="estado">Estado</label>
+                    <select id="estado">
+                        <option value="all">Todos los títulos</option>
+                        <option value="pend">Pendientes por ver</option>
+                        <option value="seen">Ya vistos</option>
+                    </select>
+                </div>
+            </div>
+            <div class="tb-count" id="count"></div>
+        </nav>
+
+        <!-- ══════════ GRID ══════════ -->
+        <main class="wrap">
+            <div class="grid" id="grid"></div>
+            <div class="empty hidden" id="empty">
+                <div class="empty-art">🕳️</div>
+                <h3>No se encontraron títulos</h3>
+                <p>Prueba a limpiar la búsqueda o cambiar el filtro de universo seleccionado.</p>
+                <button class="btn" id="btnClear">Restablecer filtros</button>
+            </div>
+        </main>
+
+        <footer class="foot">
+            <p>Base de Datos Cronológica del Universo Marvel &amp; S.H.I.E.L.D. Televisión · El orden cronológico es
+                aproximado según la línea oficial del UCM.</p>
+            <p>Marvel, X-Men, Daredevil, Agents of S.H.I.E.L.D., 4 Fantásticos y Spider-Man son propiedad de Marvel
+                Entertainment, Disney, ABC, 20th Century Studios y Sony Pictures. Proyecto de fans sin ánimo de lucro.</p>
+        </footer>
+
+        <!-- ══════════ MODAL ══════════ -->
+        <div class="modal hidden" id="modal" role="dialog" aria-modal="true">
+            <div class="modal-card">
+                <button class="modal-x" id="modalX" title="Cerrar">✕</button>
+                <div class="m-poster" id="mPoster">
+                    <span class="m-wm" id="mWm">M</span>
+                    <span class="m-tipo" id="mTipo"></span>
+                    <span class="m-uni" id="mUni"></span>
+                </div>
+                <div class="m-body">
+                    <h2 id="mTitle"></h2>
+                    <div class="m-meta" id="mMeta"></div>
+                    <div class="m-grid">
+                        <div class="m-sec">
+                            <h4>📖 Sinopsis</h4>
+                            <p id="mSin"></p>
+                        </div>
+                        <div class="m-sec">
+                            <h4>🧭 Contexto</h4>
+                            <p id="mCtx"></p>
+                        </div>
+                        <div class="m-sec wide">
+                            <h4>🌀 Conexión con el Multiverso / UCM</h4>
+                            <p id="mCon"></p>
+                        </div>
+                        <div class="m-sec wide">
+                            <h4>👥 Personajes clave</h4>
+                            <div class="m-per" id="mPer"></div>
+                        </div>
+                    </div>
+                    <div class="m-data">
+                        <div><span>Orden de historia</span><b id="mOrden"></b></div>
+                        <div><span>Fecha de estreno</span><b id="mFecha"></b></div>
+                        <div><span>Posición cronológica</span><b id="mPos"></b></div>
+                    </div>
+                    <div class="m-sec wide">
+                        <h4>📝 Notas personales <small>(se guardan en este dispositivo)</small></h4>
+                        <textarea id="mNotes" rows="3"
+                            placeholder="Ej.: pendiente revisionar la escena post-créditos…"></textarea>
+                    </div>
+                    <button class="btn big" id="mSeen"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="toasts" id="toasts"></div>
+
+        <script src="app.js"></script>
+    </body>
+
+</html>
