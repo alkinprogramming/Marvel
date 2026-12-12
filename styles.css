@@ -1167,3 +1167,22 @@ b {
         transform: none
     }
 }
+
+/* ═══════════ MÓVIL: los filtros NO se quedan fijos ═══════════ */
+.fab-filters{
+  position:fixed; right:16px; bottom:18px; z-index:50;
+  display:none; align-items:center; gap:8px;
+  font-family:var(--body); font-weight:700; font-size:.85rem;
+  color:#fff; background:linear-gradient(135deg,var(--red),#a3121a);
+  border:none; padding:13px 20px; border-radius:99px; cursor:pointer;
+  box-shadow:0 10px 30px rgba(230,36,41,.45);
+  transition:transform .15s;
+}
+.fab-filters:active{transform:scale(.94)}
+
+@media(max-width:820px){
+  .toolbar{position:static; padding:14px 16px}   /* ← clave: ya no es fija */
+  .chip{padding:6px 12px; font-size:.78rem}
+  .btn.dice{width:100%}
+  .fab-filters{display:inline-flex}
+}
